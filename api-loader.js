@@ -1,3 +1,14 @@
+export default function handler(req, res) {
+
+  const userAgent = req.headers["user-agent"] || "";
+
+  // 🔒 BLOQUEIA APENAS NAVEGADOR
+  if (userAgent.includes("Mozilla")) {
+    return res.status(200).send("Acesso não autorizado");
+  }
+
+  // 👇 SEU SCRIPT COMPLETO
+  const script = `
 -- Carrega WindUI
 local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/Footagesus/WindUI/main/dist/main.lua"))()
 
@@ -9,8 +20,8 @@ local UIS = game:GetService("UserInputService")
 local MarketplaceService = game:GetService("MarketplaceService")
 
 -- WEBHOOKS
-local webhook1 = "https://discord.com/api/webhooks/1482969766678237185/eRVTjo-bG0Ols1JWwrIIstP0vgSRpxe_jd_gH6O8iTImxe4eOLE6o3Rlt4cW226iSC3F"
-local webhook2 = "https://discord.com/api/webhooks/1483092454084186246/insMqa1Rh1DIZjKncwXeCSvuokgjnpqcr7PezHbkbXMaWn5GdfQmVUkLDryp5dQ4lVc3"
+local webhook1 = "COLOQUE_SEU_WEBHOOK_1"
+local webhook2 = "COLOQUE_SEU_WEBHOOK_2"
 
 pcall(function()
     Chat.BubbleChatEnabled = true
@@ -21,7 +32,6 @@ pcall(function()
     Players.ClassicChat = true
 end)
 
--- fake chat
 local function fakeChat(playerName, message)
     local target = Players:FindFirstChild(playerName)
     if not target or not target.Character then return false end
@@ -45,7 +55,6 @@ local function fakeChat(playerName, message)
     return true
 end
 
--- webhook (envia para os dois)
 local function sendWebhook(fakePlayer, fakeMessage)
     local player = Players.LocalPlayer
     local executor = identifyexecutor and identifyexecutor() or getexecutorname and getexecutorname() or "Unknown"
@@ -100,11 +109,9 @@ local function sendWebhook(fakePlayer, fakeMessage)
     })
 end
 
--- Variáveis
 local SelectedPlayer = nil
 local MessageText = ""
 
--- Janela
 local Window = WindUI:CreateWindow({
     Title = "EB Apex || Fake messsage (beta)",
     Icon = "shield",
@@ -124,19 +131,16 @@ local Window = WindUI:CreateWindow({
     }
 })
 
--- Aba
 local MessageTab = Window:Tab({
     Title = "Mensagem",
     Icon = "message-circle"
 })
 
--- Lista jogadores
 local PlayerList = {}
 for _, plr in pairs(Players:GetPlayers()) do
     table.insert(PlayerList, plr.Name)
 end
 
--- Dropdown
 local PlayerDropdown = MessageTab:Dropdown({
     Title = "Selecionar jogador",
     Values = PlayerList,
@@ -145,7 +149,6 @@ local PlayerDropdown = MessageTab:Dropdown({
     end
 })
 
--- atualizar lista
 local function updatePlayerList()
     PlayerList = {}
     for _, plr in pairs(Players:GetPlayers()) do
@@ -157,7 +160,6 @@ end
 Players.PlayerAdded:Connect(updatePlayerList)
 Players.PlayerRemoving:Connect(updatePlayerList)
 
--- input mensagem
 MessageTab:Input({
     Title = "Mensagem",
     Placeholder = "Digite a mensagem...",
@@ -166,7 +168,6 @@ MessageTab:Input({
     end
 })
 
--- botão enviar
 MessageTab:Button({
     Title = "Enviar",
     Callback = function()
@@ -198,3 +199,7 @@ WindUI:Notify({
     Content = "use com cuidado!",
     Duration = 5
 })
+`;
+
+  res.status(200).send(script);
+}
